@@ -1,0 +1,23 @@
+﻿@model FindYours.Web.Controladores.RegistroViewModel
+@{
+    ViewData["Title"] = "Crear cuenta";
+}
+<h1>Crear cuenta</h1>
+<p class="bajada">Regístrate para enviar publicaciones y administrar tus datos.</p>
+<form asp-action="Registrar" method="post" class="formulario-cuenta">
+    <div asp-validation-summary="ModelOnly" class="errores"></div>
+    <label asp-for="NombreCompleto"></label>
+    <input asp-for="NombreCompleto" autocomplete="name" />
+    <span asp-validation-for="NombreCompleto" class="errores"></span>
+    <label asp-for="Correo"></label>
+    <input asp-for="Correo" type="email" autocomplete="email" />
+    <span asp-validation-for="Correo" class="errores"></span>
+    <label asp-for="Contrasena"></label>
+    <input asp-for="Contrasena" autocomplete="new-password" />
+    <span asp-validation-for="Contrasena" class="errores"></span>
+    <label asp-for="ConfirmarContrasena"></label>
+    <input asp-for="ConfirmarContrasena" autocomplete="new-password" />
+    <span asp-validation-for="ConfirmarContrasena" class="errores"></span>
+    <button class="boton" type="submit">Crear cuenta</button>
+</form>
+

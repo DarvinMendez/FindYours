@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="80a7af12-b4ae-49ce-8df8-6f3bbc513de0" name="dalvi@DARVIN 2026-12-10 18:40:43" runUser="DARVIN\dalvi" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-10T18:40:43.5816156-04:00" queuing="2026-12-10T18:40:43.5816161-04:00" start="2026-12-10T18:40:39.8653478-04:00" finish="2026-12-10T18:40:55.3909459-04:00" />
+  <TestSettings name="default" id="c617912f-a67b-41d5-9989-4a81cadf0e94">
+    <Deployment runDeploymentRoot="dalvi_DARVIN_2026-12-10_18_40_43" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="87e69ff0-c656-4ec2-9fdb-bd36c65a6d80" testId="cf95de85-44c0-d3e9-7553-90f956293a78" testName="FindYours.Tests.PruebasNavegacion.FormularioCrearPublicacion_DebeMostrarCampos" computerName="DARVIN" duration="00:00:02.7014678" startTime="2026-12-10T18:40:50.9652863-04:00" endTime="2026-12-10T18:40:53.6661582-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="87e69ff0-c656-4ec2-9fdb-bd36c65a6d80" />
+    <UnitTestResult executionId="27c3f03e-8d42-4671-a6da-ace2e9cead0b" testId="56b151c1-5903-b638-8286-2ac535133542" testName="FindYours.Tests.PruebasNavegacion.InicioSesion_DebeMostrarFormulario" computerName="DARVIN" duration="00:00:01.5881348" startTime="2026-12-10T18:40:40.8556597-04:00" endTime="2026-12-10T18:40:42.4558871-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="27c3f03e-8d42-4671-a6da-ace2e9cead0b" />
+    <UnitTestResult executionId="6f3595c3-3c8f-4a52-a2c4-3a86f4742ea1" testId="e1a2db51-5d1e-c77b-7a92-958ff7ad00ad" testName="FindYours.Tests.PruebasNavegacion.PublicacionPropia_DebePermitirCrearEditarYEliminar" computerName="DARVIN" duration="00:00:04.8981568" startTime="2026-12-10T18:40:46.0683435-04:00" endTime="2026-12-10T18:40:50.9645758-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6f3595c3-3c8f-4a52-a2c4-3a86f4742ea1" />
+    <UnitTestResult executionId="db7e43fc-c5e7-43f4-bd26-cfd3a812b88f" testId="eaa4a9ad-0702-99be-fa4f-f9a3f2271f7c" testName="FindYours.Tests.PruebasNavegacion.Directorio_DebeMostrarBuscadorYFiltro" computerName="DARVIN" duration="00:00:01.9004621" startTime="2026-12-10T18:40:42.4713599-04:00" endTime="2026-12-10T18:40:44.3562286-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="db7e43fc-c5e7-43f4-bd26-cfd3a812b88f" />
+    <UnitTestResult executionId="80ea0f35-eb63-4ba7-acdc-ee16bc5270fb" testId="7b7fe8ac-dd5a-7845-6199-978142b9d025" testName="FindYours.Tests.PruebasNavegacion.Registro_DebeMostrarFormulario" computerName="DARVIN" duration="00:00:01.7099168" startTime="2026-12-10T18:40:44.3580280-04:00" endTime="2026-12-10T18:40:46.0662252-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="80ea0f35-eb63-4ba7-acdc-ee16bc5270fb" />
+    <UnitTestResult executionId="6a94f55f-00e1-4a9e-9452-0cc772833631" testId="ad481242-8560-ccfe-c8f2-847b3257bc89" testName="FindYours.Tests.PruebasNavegacion.CrearPublicacion_SinAutenticacion_DebeRedirigirAlLogin" computerName="DARVIN" duration="00:00:01.6382251" startTime="2026-12-10T18:40:53.6671128-04:00" endTime="2026-12-10T18:40:55.3045774-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6a94f55f-00e1-4a9e-9452-0cc772833631" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="FindYours.Tests.PruebasNavegacion.CrearPublicacion_SinAutenticacion_DebeRedirigirAlLogin" storage="c:\desarrollo\findyours-entrega\findyours.tests\bin\debug\net10.0\findyours.tests.dll" id="ad481242-8560-ccfe-c8f2-847b3257bc89">
+      <Execution id="6a94f55f-00e1-4a9e-9452-0cc772833631" />
+      <TestMethod codeBase="C:\Desarrollo\FindYours-ENTREGA\FindYours.Tests\bin\Debug\net10.0\FindYours.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FindYours.Tests.PruebasNavegacion" name="CrearPublicacion_SinAutenticacion_DebeRedirigirAlLogin" />
+    </UnitTest>
+    <UnitTest name="FindYours.Tests.PruebasNavegacion.FormularioCrearPublicacion_DebeMostrarCampos" storage="c:\desarrollo\findyours-entrega\findyours.tests\bin\debug\net10.0\findyours.tests.dll" id="cf95de85-44c0-d3e9-7553-90f956293a78">
+      <Execution id="87e69ff0-c656-4ec2-9fdb-bd36c65a6d80" />
+      <TestMethod codeBase="C:\Desarrollo\FindYours-ENTREGA\FindYours.Tests\bin\Debug\net10.0\FindYours.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FindYours.Tests.PruebasNavegacion" name="FormularioCrearPublicacion_DebeMostrarCampos" />
+    </UnitTest>
+    <UnitTest name="FindYours.Tests.PruebasNavegacion.Directorio_DebeMostrarBuscadorYFiltro" storage="c:\desarrollo\findyours-entrega\findyours.tests\bin\debug\net10.0\findyours.tests.dll" id="eaa4a9ad-0702-99be-fa4f-f9a3f2271f7c">
+      <Execution id="db7e43fc-c5e7-43f4-bd26-cfd3a812b88f" />
+      <TestMethod codeBase="C:\Desarrollo\FindYours-ENTREGA\FindYours.Tests\bin\Debug\net10.0\FindYours.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FindYours.Tests.PruebasNavegacion" name="Directorio_DebeMostrarBuscadorYFiltro" />
+    </UnitTest>
+    <UnitTest name="FindYours.Tests.PruebasNavegacion.Registro_DebeMostrarFormulario" storage="c:\desarrollo\findyours-entrega\findyours.tests\bin\debug\net10.0\findyours.tests.dll" id="7b7fe8ac-dd5a-7845-6199-978142b9d025">
+      <Execution id="80ea0f35-eb63-4ba7-acdc-ee16bc5270fb" />
+      <TestMethod codeBase="C:\Desarrollo\FindYours-ENTREGA\FindYours.Tests\bin\Debug\net10.0\FindYours.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FindYours.Tests.PruebasNavegacion" name="Registro_DebeMostrarFormulario" />
+    </UnitTest>
+    <UnitTest name="FindYours.Tests.PruebasNavegacion.InicioSesion_DebeMostrarFormulario" storage="c:\desarrollo\findyours-entrega\findyours.tests\bin\debug\net10.0\findyours.tests.dll" id="56b151c1-5903-b638-8286-2ac535133542">
+      <Execution id="27c3f03e-8d42-4671-a6da-ace2e9cead0b" />
+      <TestMethod codeBase="C:\Desarrollo\FindYours-ENTREGA\FindYours.Tests\bin\Debug\net10.0\FindYours.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FindYours.Tests.PruebasNavegacion" name="InicioSesion_DebeMostrarFormulario" />
+    </UnitTest>
+    <UnitTest name="FindYours.Tests.PruebasNavegacion.PublicacionPropia_DebePermitirCrearEditarYEliminar" storage="c:\desarrollo\findyours-entrega\findyours.tests\bin\debug\net10.0\findyours.tests.dll" id="e1a2db51-5d1e-c77b-7a92-958ff7ad00ad">
+      <Execution id="6f3595c3-3c8f-4a52-a2c4-3a86f4742ea1" />
+      <TestMethod codeBase="C:\Desarrollo\FindYours-ENTREGA\FindYours.Tests\bin\Debug\net10.0\FindYours.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FindYours.Tests.PruebasNavegacion" name="PublicacionPropia_DebePermitirCrearEditarYEliminar" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="cf95de85-44c0-d3e9-7553-90f956293a78" executionId="87e69ff0-c656-4ec2-9fdb-bd36c65a6d80" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="56b151c1-5903-b638-8286-2ac535133542" executionId="27c3f03e-8d42-4671-a6da-ace2e9cead0b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e1a2db51-5d1e-c77b-7a92-958ff7ad00ad" executionId="6f3595c3-3c8f-4a52-a2c4-3a86f4742ea1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eaa4a9ad-0702-99be-fa4f-f9a3f2271f7c" executionId="db7e43fc-c5e7-43f4-bd26-cfd3a812b88f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7b7fe8ac-dd5a-7845-6199-978142b9d025" executionId="80ea0f35-eb63-4ba7-acdc-ee16bc5270fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ad481242-8560-ccfe-c8f2-847b3257bc89" executionId="6a94f55f-00e1-4a9e-9452-0cc772833631" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="6" executed="6" passed="6" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.15)&#xD;
+[xUnit.net 00:00:00.16]   Discovering: FindYours.Tests&#xD;
+[xUnit.net 00:00:00.22]   Discovered:  FindYours.Tests&#xD;
+[xUnit.net 00:00:00.27]   Starting:    FindYours.Tests&#xD;
+[xUnit.net 00:00:14.76]   Finished:    FindYours.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

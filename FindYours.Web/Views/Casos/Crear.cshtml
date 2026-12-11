@@ -1,0 +1,13 @@
+@model CasoPersonaDesaparecida
+@{
+    ViewData["Title"] = "Publicar un caso";
+}
+<h1>Publicar un caso</h1>
+<p class="bajada">Completa la información que pueda compartirse públicamente de forma segura.</p>
+<form asp-action="Crear" method="post" class="formulario-caso">
+    <partial name="_Formulario" model="Model" />
+    <div class="acciones-formulario">
+        <button class="boton" type="submit">Enviar para revisión</button>
+        <a asp-action="Index" class="boton-texto">Cancelar</a>
+    </div>
+</form>

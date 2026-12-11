@@ -1,0 +1,21 @@
+﻿@model CasoPersonaDesaparecida
+@{
+    ViewData["Title"] = "Eliminar publicación";
+}
+<section class="eliminar-caso">
+    <p class="sobrelinea">FINDYOURS · GESTIÓN DE PUBLICACIONES</p>
+    <h1>Eliminar publicación</h1>
+
+    <div class="confirmacion-eliminacion">
+        <p>¿Seguro que deseas eliminar la publicación de <strong>@Model.NombreCompleto</strong>?</p>
+        <p class="texto-secundario">Esta acción eliminará la publicación de forma permanente.</p>
+
+        <form asp-action="Eliminar" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <div class="acciones-eliminacion">
+                <button class="boton boton-peligro" type="submit">Sí, eliminar publicación</button>
+                <a asp-action="MisPublicaciones" class="boton-texto">Cancelar y volver</a>
+            </div>
+        </form>
+    </div>
+</section>

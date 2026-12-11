@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe de pruebas - FindYours</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #222;
+            background: #fff;
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 0 35px;
+            line-height: 1.5;
+        }
+
+        header {
+            border-bottom: 2px solid #444;
+            padding-bottom: 18px;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin-top: 30px;
+            padding-bottom: 7px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        p {
+            margin: 7px 0;
+        }
+
+        .metadata {
+            color: #555;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 11px 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #eee;
+            font-weight: bold;
+        }
+
+        .summary td:first-child {
+            width: 70%;
+        }
+
+        .result {
+            font-weight: bold;
+        }
+
+        footer {
+            border-top: 1px solid #ccc;
+            margin-top: 40px;
+            padding-top: 12px;
+            color: #666;
+            font-size: 12px;
+        }
+
+        @media print {
+            body {
+                margin: 15mm auto;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Informe de pruebas de software</h1>
+        <p><strong>Proyecto:</strong> FindYours</p>
+        <p class="metadata">Fecha de ejecución: 10/12/2026 18:47</p>
+        <p class="metadata">Tipo de pruebas: Pruebas funcionales automatizadas</p>
+        <p class="metadata">Herramienta: Selenium WebDriver y xUnit</p>
+    </header>
+
+    <section>
+        <h2>1. Resumen de ejecución</h2>
+
+        <table class="summary">
+            <thead>
+                <tr>
+                    <th>Indicador</th>
+                    <th>Resultado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Total de casos ejecutados</td><td>6</td></tr>
+                <tr><td>Casos aprobados</td><td>6</td></tr>
+                <tr><td>Casos fallidos</td><td>0</td></tr>
+                <tr><td>Casos omitidos</td><td>0</td></tr>
+                <tr><td>Resultado general</td><td class="result">APROBADO</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>2. Detalle de casos ejecutados</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Descripción de la prueba</th>
+                    <th>Resultado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>CP-01</td>
+                    <td>Verificar que el directorio muestre el buscador y el filtro por provincia.</td>
+                    <td class="result">Aprobado</td>
+                </tr>
+                <tr>
+                    <td>CP-02</td>
+                    <td>Verificar que se muestre correctamente el formulario de inicio de sesión.</td>
+                    <td class="result">Aprobado</td>
+                </tr>
+                <tr>
+                    <td>CP-03</td>
+                    <td>Verificar que se muestre correctamente el formulario de registro.</td>
+                    <td class="result">Aprobado</td>
+                </tr>
+                <tr>
+                    <td>CP-04</td>
+                    <td>Comprobar que un usuario no autenticado sea redirigido al inicio de sesión al intentar crear una publicación.</td>
+                    <td class="result">Aprobado</td>
+                </tr>
+                <tr>
+                    <td>CP-05</td>
+                    <td>Verificar la presencia de los campos requeridos en el formulario de creación de publicaciones.</td>
+                    <td class="result">Aprobado</td>
+                </tr>
+                <tr>
+                    <td>CP-06</td>
+                    <td>Comprobar el flujo de creación, edición y eliminación de una publicación propia.</td>
+                    <td class="result">Aprobado</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</body>
+</html>
+

@@ -1,0 +1,197 @@
+﻿@model IEnumerable<CasoPersonaDesaparecida>
+
+@{
+    ViewData["Title"] = "Personas desaparecidas";
+}
+
+<section class="portada">
+    <div class="portada-contenido">
+        <p class="sobrelinea">FINDYOURS · REPÚBLICA DOMINICANA</p>
+        <h1>Encuentra y comparte información sobre personas desaparecidas.</h1>
+        <p class="portada-descripcion">
+            Un espacio comunitario para consultar publicaciones y contribuir
+            a la difusión responsable de información.
+        </p>
+        <a asp-controller="Casos" asp-action="Crear" class="boton">
+            Publicar un caso
+        </a>
+    </div>
+
+    <div class="portada-lateral">
+        <span class="numero-seccion">CÓMO FUNCIONA</span>
+        <h2>Información para utilizar el directorio</h2>
+
+        <div class="guia-paso">
+            <strong>01 · Consulta</strong>
+            <p>Busca publicaciones disponibles por nombre o provincia.</p>
+        </div>
+
+        <div class="guia-paso">
+            <strong>02 · Revisión</strong>
+            <p>Las publicaciones nuevas quedan pendientes y no aparecen públicamente hasta ser aprobadas.</p>
+        </div>
+
+        <div class="guia-paso">
+            <strong>03 · Publicación y privacidad</strong>
+            <p>No existe un plazo fijo de publicación. Evita incluir direcciones exactas o datos privados.</p>
+        </div>
+
+        <a asp-controller="Inicio" asp-action="Privacidad">
+            Consultar normas de privacidad →
+        </a>
+    </div>
+</section>
+
+<section class="zona-busqueda">
+    <div class="titulo-seccion">
+        <div>
+            <span class="numero-seccion">DIRECTORIO COMUNITARIO</span>
+            <h2>Buscar una persona</h2>
+        </div>
+        <span class="texto-auxiliar">Consulta por nombre o provincia</span>
+    </div>
+
+    <form method="get" asp-action="Index" class="busqueda busqueda-directorio">
+        <div>
+            <label for="buscar">Nombre de la persona</label>
+            <input id="buscar" name="buscar" value="@ViewBag.Buscar"
+                   placeholder="Escribe un nombre..." />
+        </div>
+
+        <div>
+            <label for="provincia">Provincia</label>
+            <input id="provincia" name="provincia" value="@ViewBag.Provincia"
+                   placeholder="Ej. San Cristóbal" />
+        </div>
+
+        <button class="boton boton-buscar" type="submit" data-testid="buscar-casos">
+            Buscar
+        </button>
+    </form>
+</section>
+
+<section class="resumen-directorio">
+    <div>
+        <strong>@ViewBag.TotalCasosActivos</strong>
+        <span>publicaciones activas</span>
+    </div>
+    <div>
+        <strong>
+            @if (ViewBag.UltimaPublicacion is DateTime fecha)
+            {
+                @fecha.ToLocalTime().ToString("dd/MM/yyyy")
+            }
+            else
+            {
+                <text>—</text>
+            }
+        </strong>
+        <span>última publicación</span>
+    </div>
+</section>
+
+<section class="resultados">
+    <div class="resultados-encabezado">
+        <div>
+            <span class="numero-seccion">PUBLICACIONES DISPONIBLES</span>
+            <h2>Casos en búsqueda</h2>
+        </div>
+        <span class="contador-resultados" data-testid="contador-resultados">
+            @Model.Count() resultado(s)
+        </span>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="vacio vacio-directorio">
+            <span class="icono-vacio" aria-hidden="true">⌕</span>
+            <span class="numero-seccion">DIRECTORIO DE CASOS</span>
+            <h3>No hay publicaciones que mostrar</h3>
+            <p>
+                @if (!string.IsNullOrWhiteSpace(ViewBag.Buscar as string) ||
+                     !string.IsNullOrWhiteSpace(ViewBag.Provincia as string))
+                {
+                    <text>No encontramos coincidencias. Prueba con otros términos de búsqueda.</text>
+                }
+                else
+                {
+                    <text>Cuando una publicación sea revisada y aprobada, aparecerá en este espacio.</text>
+                }
+            </p>
+
+            @if (!string.IsNullOrWhiteSpace(ViewBag.Buscar as string) ||
+                 !string.IsNullOrWhiteSpace(ViewBag.Provincia as string))
+            {
+                <a asp-action="Index" class="boton-texto">Limpiar búsqueda →</a>
+            }
+            else if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-action="Crear" class="boton-texto">Publicar un caso →</a>
+            }
+            else
+            {
+                <a asp-controller="Cuenta" asp-action="Registrar" class="boton-texto">
+                    Crear una cuenta para publicar →
+                </a>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="lista-casos">
+            @foreach (var caso in Model)
+            {
+                <article class="caso-fila" data-testid="tarjeta-caso">
+                    <div class="caso-indice">
+                        <span>CASO</span>
+                        <strong>@caso.Id.ToString("D3")</strong>
+                    </div>
+
+                    <div class="caso-identidad">
+                        <h3>@caso.NombreCompleto</h3>
+                        <p>
+                            @(caso.Edad.HasValue ? $"{caso.Edad} años" : "Edad no indicada")
+                            @if (!string.IsNullOrWhiteSpace(caso.Sexo))
+                            {
+                                <span> · @caso.Sexo</span>
+                            }
+                        </p>
+                    </div>
+
+                    <div class="caso-ubicacion">
+                        <span>ÚLTIMA UBICACIÓN</span>
+                        <strong>@caso.Municipio, @caso.Provincia</strong>
+                        @if (!string.IsNullOrWhiteSpace(caso.ZonaAproximada))
+                        {
+                            <small>@caso.ZonaAproximada</small>
+                        }
+                    </div>
+
+                    <div class="caso-fecha">
+                        <span>ÚLTIMA VEZ VISTA</span>
+                        <strong>@(caso.FechaUltimaVez?.ToString("dd/MM/yyyy") ?? "No indicada")</strong>
+                    </div>
+
+                    <div class="caso-enlace">
+                        <a asp-action="Detalles" asp-route-id="@caso.Id">
+                            Consultar →
+                        </a>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>
+
+<aside class="nota-seguridad">
+    <div class="nota-marca">!</div>
+    <div>
+        <strong>La seguridad es lo primero</strong>
+        <p>
+            FindYours es una plataforma comunitaria, no un canal oficial de denuncias.
+            Si tienes información relevante, comunícala a las autoridades.
+            No te acerques, persigas ni confrontes a ninguna persona por cuenta propia.
+        </p>
+    </div>
+</aside>
+

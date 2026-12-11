@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1e3a5f" />
+    <meta name="description" content="FindYours facilita la difusión y el seguimiento comunitario de casos de personas desaparecidas." />
+    <title>@ViewData["Title"] - FindYours</title>
+    <link rel="stylesheet" href="~/css/estilos.css" asp-append-version="true" />
+    @await RenderSectionAsync("Estilos", required: false)
+</head>
+<body>
+<header class="cabecera">
+    <div class="contenedor barra">
+        <a asp-controller="Casos" asp-action="Index" class="marca">
+            <span class="marca-texto">FindYours</span>
+        </a>
+
+        <nav class="navegacion">
+            <a asp-controller="Casos" asp-action="Index">Explorar casos</a>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Casos" asp-action="Crear">Publicar un caso</a>
+                <a asp-controller="Casos" asp-action="MisPublicaciones">Mis publicaciones</a>
+                <form asp-controller="Cuenta" asp-action="CerrarSesion" method="post">
+                    <button class="nav-boton" type="submit">Cerrar sesión</button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Cuenta" asp-action="IniciarSesion">Iniciar sesión</a>
+                <a class="nav-registro" asp-controller="Cuenta" asp-action="Registrar">Crear cuenta</a>
+            }
+        </nav>
+    </div>
+</header>
+
+<main class="contenedor principal">
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="mensaje" role="status">@TempData["Mensaje"]</div>
+    }
+    @RenderBody()
+</main>
+
+<footer class="pie">
+    <div class="contenedor pie-contenido">
+        <strong>FindYours</strong>
+        <a asp-controller="Inicio" asp-action="Privacidad">Privacidad y uso responsable</a>
+        <small>Proyecto académico · Programación III</small>
+    </div>
+</footer>
+</body>
+</html>
+
+

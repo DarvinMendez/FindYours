@@ -1,0 +1,30 @@
+﻿# Compilacion
+[Bb]in/
+[Oo]bj/
+TestResults/
+[Dd]ebug/
+[Rr]elease/
+
+# Editores
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Configuracion local y secretos
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+secrets.json
+
+# Copias de seguridad
+*.bak
+respaldo-css-*/
+
+# Archivos temporales
+Thumbs.db
+.DS_Store
+*.log

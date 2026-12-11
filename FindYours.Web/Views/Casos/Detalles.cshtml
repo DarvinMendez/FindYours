@@ -1,0 +1,43 @@
+﻿@model CasoPersonaDesaparecida
+@{
+    ViewData["Title"] = "Información del caso";
+}
+<section class="detalle-caso">
+    <a asp-action="Index" class="volver">← Volver a los casos</a>
+
+    <header class="detalle-encabezado">
+        <p class="sobrelinea">FINDYOURS · INFORMACIÓN DEL CASO</p>
+        <h1>@Model.NombreCompleto</h1>
+        <p class="estado">Estado: @Model.Estado</p>
+    </header>
+
+    <dl class="detalles">
+        <dt>Edad</dt>
+        <dd>@(Model.Edad?.ToString() ?? "No indicada")</dd>
+
+        <dt>Sexo</dt>
+        <dd>@(Model.Sexo ?? "No indicado")</dd>
+
+        <dt>Provincia</dt>
+        <dd>@Model.Provincia</dd>
+
+        <dt>Municipio</dt>
+        <dd>@(Model.Municipio ?? "No indicado")</dd>
+
+        <dt>Zona aproximada</dt>
+        <dd>@(Model.ZonaAproximada ?? "No indicada")</dd>
+
+        <dt>Última vez vista</dt>
+        <dd>@(Model.FechaUltimaVez?.ToString("dd/MM/yyyy") ?? "No indicada")</dd>
+
+        <dt>Descripción</dt>
+        <dd>@(Model.Descripcion ?? "Sin descripción adicional")</dd>
+
+        <dt>Información adicional</dt>
+        <dd>@(Model.InformacionAdicional ?? "Sin información adicional")</dd>
+    </dl>
+
+    <div class="nota-seguridad">
+        Si tienes información relevante, comunícala a las autoridades correspondientes. No intentes investigar, seguir ni confrontar a nadie.
+    </div>
+</section>

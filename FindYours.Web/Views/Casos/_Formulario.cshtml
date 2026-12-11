@@ -1,0 +1,49 @@
+@model CasoPersonaDesaparecida
+<div asp-validation-summary="ModelOnly" class="errores"></div>
+<div class="rejilla-formulario">
+    <div class="campo">
+        <label asp-for="NombreCompleto"></label>
+        <input asp-for="NombreCompleto" />
+        <span asp-validation-for="NombreCompleto" class="errores"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="Edad"></label>
+        <input asp-for="Edad" />
+        <span asp-validation-for="Edad" class="errores"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="Sexo"></label>
+        <select asp-for="Sexo">
+            <option value="">No especificado</option>
+            <option>Femenino</option>
+            <option>Masculino</option>
+            <option>Prefiero no indicarlo</option>
+        </select>
+    </div>
+    <div class="campo">
+        <label asp-for="Provincia"></label>
+        <input asp-for="Provincia" />
+        <span asp-validation-for="Provincia" class="errores"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="Municipio"></label>
+        <input asp-for="Municipio" />
+    </div>
+    <div class="campo">
+        <label asp-for="ZonaAproximada"></label>
+        <input asp-for="ZonaAproximada" />
+    </div>
+    <div class="campo campo-completo">
+        <label asp-for="FechaUltimaVez"></label>
+        <input asp-for="FechaUltimaVez" />
+    </div>
+    <div class="campo campo-completo">
+        <label asp-for="Descripcion"></label>
+        <textarea asp-for="Descripcion" rows="3"></textarea>
+    </div>
+    <div class="campo campo-completo">
+        <label asp-for="InformacionAdicional"></label>
+        <textarea asp-for="InformacionAdicional" rows="3"></textarea>
+    </div>
+</div>
+<p class="ayuda-formulario">No incluyas direcciones particulares, números telefónicos privados ni datos que puedan poner a alguien en riesgo. La publicación será revisada antes de mostrarse.</p>

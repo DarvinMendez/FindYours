@@ -1,0 +1,45 @@
+﻿@model IEnumerable<CasoPersonaDesaparecida>
+@{
+    ViewData["Title"] = "Mis publicaciones";
+}
+<section class="mis-publicaciones">
+    <h1>Mis publicaciones</h1>
+    <p class="bajada">Aquí puedes consultar y editar los casos que has enviado.</p>
+
+    @if (!Model.Any())
+    {
+        <div class="vacio">
+            <p>Todavía no has enviado publicaciones.</p>
+            <a class="boton" asp-action="Crear">Publicar un caso</a>
+        </div>
+    }
+    else
+    {
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Provincia</th>
+                        <th>Revisión</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var caso in Model)
+                {
+                    <tr>
+                        <td>@caso.NombreCompleto</td>
+                        <td>@caso.Provincia</td>
+                        <td>@(caso.Aprobado ? "Aprobada" : "Pendiente")</td>
+                        <td class="acciones-tabla">
+                            <a asp-action="Editar" asp-route-id="@caso.Id">Editar</a>
+                            <a asp-action="Eliminar" asp-route-id="@caso.Id">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

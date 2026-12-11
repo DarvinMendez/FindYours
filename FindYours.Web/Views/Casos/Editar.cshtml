@@ -1,0 +1,14 @@
+@model CasoPersonaDesaparecida
+@{
+    ViewData["Title"] = "Editar publicación";
+}
+<h1>Editar publicación</h1>
+<p class="bajada">Al guardar los cambios, la publicación volverá a revisión.</p>
+<form asp-action="Editar" method="post" class="formulario-caso">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Formulario" model="Model" />
+    <div class="acciones-formulario">
+        <button class="boton" type="submit">Guardar cambios</button>
+        <a asp-action="MisPublicaciones" class="boton-texto">Cancelar</a>
+    </div>
+</form>
